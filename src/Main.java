@@ -8,6 +8,14 @@ public class Main {
 		Auto a2 = new Auto("Audi", "bwm", 2000);
 		a2.disInfo();
 		System.out.println("===================================");		
+		
+	
+		System.out.println("Zad: 2");
+		KB konto = new KB();
+		konto.wplac(237.99);
+		konto.wyplac(35.55);
+		konto.getSaldo();
+		System.out.println("===================================");	
 	
 	}
 	
@@ -32,4 +40,25 @@ private int rok;
 	public void disInfo() {
 		System.out.println("marka: " + marka + "; model: " + model + "; rok: " + rok);
 		}
+}
+
+class KB {
+
+private double saldo;
+
+public KB() {saldo = 0;}
+
+public void wplac(double x) {
+	 saldo += x;
+}
+
+
+public void wyplac(double x) {
+	 saldo -= x;
+}
+
+public void getSaldo() {
+System.out.println("Salde: " + saldo);
+}
+
 }
