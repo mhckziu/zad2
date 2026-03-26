@@ -1,3 +1,5 @@
+import java.util.*;
+
 public class Main {
 	
 	public static void main(String[] a) {
@@ -16,11 +18,53 @@ public class Main {
 		konto.wyplac(35.55);
 		konto.getSaldo();
 		System.out.println("===================================");	
-	
+		
+		
+		System.out.println("Zad: 3");
+		List<Pracownik> pr = List.of(new Programista("Wacek", 2137, "kotlin"), new Menager("gieniu", 4200, 100));
+		System.out.println("pracwnicy: ");
+		pr.forEach(System.out::println);
+		System.out.println("===================================");	
+}	}
+
+abstract class Pracownik  {
+String imie;
+double pensja;
+
+public Pracownik(String i, double p) {
+	imie = i;
+	pensja = p;
+}
+
+}
+
+class Programista extends Pracownik {
+String lang;
+
+	public Programista(String i, double p, String l) {
+		super(i, p);
+		lang = l;
 	}
 	
-	
+	public String toString() {
+					return "imie: " + imie + "pensja: " + pensja + " jezyk " + lang;
+	}
 }
+
+class Menager extends Pracownik {
+double premia;
+public Menager(String i, double p, double pp) {
+		super(i, p);
+		premia = p;
+	}
+	
+	public String toString() {
+					return "imie: " + imie + "pensja: " + pensja + " prema " + premia;
+	}
+}
+
+
+
 
 class Auto {
 
